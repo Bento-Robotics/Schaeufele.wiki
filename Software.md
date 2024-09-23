@@ -1,10 +1,39 @@
-# OS
-
+#OS
 Latest version of Pi OS Lite (64-bit)
+
+# Software
+All software runs in the ROS container, [rosbox](https://github.com/Bento-Robotics/rosbox).
+Only the configuration changes between robots.
+
+## Installation
+```shell
+# On Robot:
+sudo apt install docker docker-compose git systemd-networkd -y
+git clone https://github.com/Bento-Robotics/Schaeufele.git
+sudo ./Schaeufele/system-files/setup.sh #sets up networking with Networkmanager 
+cd Schaeufele/container
+docker-compose up #alternatively run `sudo usermod -aG $USER docker` beforehand and restart, otherwise this command requires sudo
+```
+
+
+# Changing parameters
+You can configure the ROS nodes through the parameter files.  
+e.g. if your cameras are under/overexposing or your motors don't build torque.  
+You can find them under [`container/launch-content/parameters/`](https://github.com/Bento-Robotics/Bento-Box/blob/main/container/launch-content/parameters/),  
+and this is how you can change them on the robots:
+```shell
+nano ~/Bento-Box/container/launch-content/parameters/xxx.yaml
+```
+
+## Apply parameter changes
+The files in the `launch-content` folder aren't used immediately,  
+you have to restart the container for the changes to take effect.
+```shell
+docker restart schaeufele-ros
+```
 
 
 # CAN
-
 TBD, for now follow https://github.com/EduArt-Robotik/edu_drive_ros2/#setting-up-a-raspberry-pi45-from-scratch
 
 
@@ -29,8 +58,6 @@ or `sudo apt install firmware-misc-nonfree` for MediaTek
 > For RZ608 (MT76) you need to add `dtoverlay=pcie-32bit-dma` to `/boot/firmware/config.txt`
 
 ## On PC
-
-
 1. Set up [build environment](https://github.com/Bento-Robotics/rpi-kernel-crosscomp) for compilation.  
 
 2. In menuconfig navigate to `Device Drivers > Network device support > Wireless LAN`
@@ -42,4 +69,4 @@ or `sudo apt install firmware-misc-nonfree` for MediaTek
 ![](images/mediatek-mt7921e-menuconfig.png)
 
 
-3. Now [follow build environment guide](https://github.com/Bento-Robotics/rpi-kernel-crosscomp#install-kernel-modules-and-dtbs-via-sshfs) to install Kernel to Raspi 
+3. Now [follow build environment guide](https://github.com/Bento-Robotics/rpi-kernel-crosscomp#install-kernel-modules-and-dtbs-via-sshfs) to install Kernel to Raspi
