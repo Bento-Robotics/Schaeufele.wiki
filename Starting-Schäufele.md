@@ -79,7 +79,7 @@ ros2 launch TunnelVision barcode_reader.launch.py
 > **Bsp.**
 > ```shell
 > # Wlanverbindung
-> ssh bento@192.168.38.1
+> ssh bento@192.168.85.1
 > ```
 > ```shell
 > # Kabelverbindung
